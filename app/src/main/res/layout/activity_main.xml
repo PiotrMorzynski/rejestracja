@@ -80,6 +80,6 @@
         android:layout_marginTop="30dp"
         android:text="Autor: Piotr Morzyński"
         android:textColor="#000000"
-        android:textSize="27sp" />
+        android:textSize="25sp" />
 
 </LinearLayout>
