@@ -25,4 +25,26 @@ public class MainActivity extends AppCompatActivity {
         etRepeatPassword = findViewById(R.id.etPowtorzHaslo);
         btnSubmit = findViewById(R.id.btnZatwierdz);
         tvMessage = findViewById(R.id.tvKomunikat);
-    }}
+
+        btnSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                validateForm();
+            }
+        });
+    }
+
+    private void validateForm() {
+        String email = etEmail.getText().toString().trim();
+        String password = etPassword.getText().toString();
+        String repeatPassword = etRepeatPassword.getText().toString();
+
+        if (!email.contains("@")) {
+            tvMessage.setText("Nieprawidłowy adres e-mail");
+        } else if (!password.equals(repeatPassword)) {
+            tvMessage.setText("Hasła się różnią");
+        } else {
+            tvMessage.setText("Witaj " + email);
+        }
+    }
+}
